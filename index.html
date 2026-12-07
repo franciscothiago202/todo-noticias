@@ -206,6 +206,23 @@ body.modo-lectura h2, body.modo-lectura h3 { color:#31543b; }
 #suscripcion-form button { cursor:pointer; padding:11px 14px; border:1px solid #e8c45b; border-radius:6px; background:#a71929; color:white; font-weight:bold; }
 @media(max-width:600px) { .noticia-card img { height:130px; } }
 
+
+/* Nuevas funciones navideñas: ticker, accesos, favoritos y accesibilidad */
+.ticker { display:flex; align-items:center; gap:12px; overflow:hidden; padding:10px 16px; background:linear-gradient(90deg,#8e1724,#173c27); border-bottom:1px solid #d6ad45; }
+.ticker strong { flex:0 0 auto; color:#ffe18a; }
+.ticker a { color:#fff; white-space:nowrap; text-decoration:none; }
+.nuevas-herramientas { display:flex; flex-wrap:wrap; gap:9px; margin:12px 0; }
+.nuevas-herramientas button,.favorito-btn { cursor:pointer; border:1px solid #d6ad45; border-radius:7px; padding:9px 12px; background:#173c27; color:#fff2c5; font-weight:bold; }
+.favorito-btn { margin-top:8px; }
+.favoritos-lista li { padding:9px; background:#102419; border-radius:7px; overflow-wrap:anywhere; }
+.estado-hoy { color:#ffdf82; font-weight:bold; }
+body.modo-claro { background:#f4f1e8; color:#202020; }
+body.modo-claro header,body.modo-claro footer,body.modo-claro nav { background:#e4dfd2; color:#202020; }
+body.modo-claro section,body.modo-claro .box,body.modo-claro .noticia-card,body.modo-claro .extra-card,body.modo-claro .juego-item { background:#fff; color:#202020; }
+body.modo-claro h2,body.modo-claro h3 { color:#31543b; }
+#volver-arriba { position:fixed; right:16px; bottom:16px; z-index:1000; display:none; border:1px solid #e8c45b; border-radius:50%; width:46px; height:46px; background:#a71929; color:#fff; font-size:20px; cursor:pointer; }
+#reloj-local { color:#ffdf82; font-weight:bold; }
+
 </style>
 </head>
 
@@ -235,11 +252,15 @@ style="position:absolute; top:15px; left:15px; width:45px; z-index:999;">
   <a href="#roblox">Roblox</a>
   <a href="#steam">Steam</a>
   <a href="#destacadas">Destacadas</a>
+  <a href="#resumen-diario">Resumen</a>
+  <a href="#deportes-en-vivo">Deportes</a>
+  <a href="#favoritos">Favoritos</a>
   <a href="#tecnologia">Tecnología</a>
   <a href="#encuesta">Encuesta</a>
   <a href="#contacto">Contacto</a>
 </nav>
 
+<div class="ticker" aria-label="Acceso a noticias recientes"><strong>🔴 ACTUALIDAD</strong><a href="https://news.google.com/search?q=Argentina&hl=es-419&gl=AR&ceid=AR%3Aes-419" target="_blank" rel="noopener">Consultá las últimas noticias de Argentina y el mundo en fuentes actualizadas ↗</a></div>
 
 <div id="buscador-global">
   <label for="busqueda"><strong>🔎 Buscar en T0D0 N0T1C1AS</strong></label>
@@ -257,6 +278,10 @@ style="position:absolute; top:15px; left:15px; width:45px; z-index:999;">
       <h3>Argentina y el mundo</h3>
       <p>Informate sobre política, sociedad, acontecimientos y actualidad.</p>
       <a href="https://news.google.com/search?q=Argentina&hl=es-419&gl=AR&ceid=AR%3Aes-419" target="_blank" rel="noopener">Ver últimas noticias</a>
+    <button class="favorito-btn" type="button" data-favorito="https://news.google.com/search?q=Argentina&hl=es-419&gl=AR&ceid=AR%3Aes-419" data-titulo="Noticias de Argentina">☆ Guardar acceso</button>
+    <button class="favorito-btn" type="button" data-favorito="https://news.google.com/search?q=videojuegos&hl=es-419&gl=AR&ceid=AR%3Aes-419" data-titulo="Noticias gaming">☆ Guardar acceso</button>
+    <button class="favorito-btn" type="button" data-favorito="https://news.google.com/search?q=futbol&hl=es-419&gl=AR&ceid=AR%3Aes-419" data-titulo="Noticias de fútbol">☆ Guardar acceso</button>
+    <button class="favorito-btn" type="button" data-favorito="https://news.google.com/search?q=tecnologia+inteligencia+artificial&hl=es-419&gl=AR&ceid=AR%3Aes-419" data-titulo="Noticias de tecnología">☆ Guardar acceso</button>
     </article>
     <article class="noticia-card">
       <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=75" alt="Videojuegos y esports" loading="lazy">
@@ -280,6 +305,49 @@ style="position:absolute; top:15px; left:15px; width:45px; z-index:999;">
       <a href="https://news.google.com/search?q=tecnologia+inteligencia+artificial&hl=es-419&gl=AR&ceid=AR%3Aes-419" target="_blank" rel="noopener">Ver noticias tech</a>
     </article>
   </div>
+</section>
+
+<section id="resumen-diario">
+  <h2>☀️ Resumen del día</h2>
+  <p>Un acceso rápido a la actualidad. Los enlaces abren búsquedas actualizadas en medios; revisá la fecha y la fuente de cada publicación.</p>
+  <div class="extras-grid">
+    <article class="extra-card"><h3>🇦🇷 Argentina</h3><p>Actualidad nacional, sociedad y noticias de último momento.</p><a href="https://news.google.com/search?q=Argentina&hl=es-419&gl=AR&ceid=AR%3Aes-419" target="_blank" rel="noopener">Ver resumen</a></article>
+    <article class="extra-card"><h3>🌎 Mundo</h3><p>Información internacional y acontecimientos globales.</p><a href="https://news.google.com/search?q=noticias+internacionales&hl=es-419&gl=AR&ceid=AR%3Aes-419" target="_blank" rel="noopener">Ver resumen</a></article>
+    <article class="extra-card"><h3>💻 Tecnología</h3><p>Novedades de tecnología, celulares e inteligencia artificial.</p><a href="https://news.google.com/search?q=tecnologia&hl=es-419&gl=AR&ceid=AR%3Aes-419" target="_blank" rel="noopener">Ver resumen</a></article>
+    <article class="extra-card"><h3>🎮 Gaming</h3><p>Lanzamientos, actualizaciones y noticias de videojuegos.</p><a href="https://news.google.com/search?q=videojuegos&hl=es-419&gl=AR&ceid=AR%3Aes-419" target="_blank" rel="noopener">Ver resumen</a></article>
+  </div>
+  <p class="estado-hoy">🕒 Hora local del sitio: <span id="reloj-local">Cargando…</span></p>
+</section>
+
+<section id="deportes-en-vivo">
+  <h2>🏟️ Deportes y resultados</h2>
+  <p>Consultá marcadores, tablas y calendarios en proveedores deportivos. Los resultados pueden cambiar en directo.</p>
+  <div class="extras-grid">
+    <article class="extra-card"><h3>⚽ Fútbol</h3><p>Partidos, resultados y posiciones.</p><a href="https://www.espn.com.ar/futbol/resultados" target="_blank" rel="noopener">Ver resultados</a></article>
+    <article class="extra-card"><h3>🏁 Fórmula 1</h3><p>Clasificaciones, calendario y noticias oficiales.</p><a href="https://www.formula1.com/" target="_blank" rel="noopener">Seguir F1</a></article>
+    <article class="extra-card"><h3>🏀 Otros deportes</h3><p>Noticias y resultados de distintas disciplinas.</p><a href="https://www.espn.com.ar/" target="_blank" rel="noopener">Explorar deportes</a></article>
+  </div>
+</section>
+
+<section id="favoritos">
+  <h2>⭐ Mis noticias favoritas</h2>
+  <p>Guardá enlaces en este navegador para volver a leerlos. No se comparten entre dispositivos.</p>
+  <ul id="lista-favoritos" class="favoritos-lista"><li>Todavía no guardaste enlaces.</li></ul>
+  <button class="votar-btn" id="borrar-favoritos" type="button">Borrar favoritos guardados</button>
+</section>
+
+<section id="participa">
+  <h2>💬 Participá en T0D0 N0T1C1AS</h2>
+  <p>¿Tenés una sugerencia o querés proponer un tema? Mandanos tu idea por nuestros canales oficiales.</p>
+  <div class="barra-herramientas"><a class="btn" href="mailto:lopeztellofrancisco789@gmail.com?subject=Sugerencia%20para%20T0D0%20N0T1C1AS">Enviar sugerencia por email</a><a class="btn" href="https://instagram.com/franciscothiago202" target="_blank" rel="noopener">Escribir por Instagram</a></div>
+  <small>Este espacio no publica comentarios automáticamente; las sugerencias se reciben por los canales indicados.</small>
+</section>
+
+<section id="estadisticas">
+  <h2>📊 Estadísticas y transparencia</h2>
+  <p>El contador visible informa visitas según el servicio externo que lo proporciona. Para estadísticas detalladas (páginas vistas, procedencia y tendencias) hace falta configurar una herramienta como Google Analytics o GoatCounter con una cuenta propia.</p>
+  <div class="barra-herramientas"><a class="btn" href="https://analytics.google.com/" target="_blank" rel="noopener">Google Analytics</a><a class="btn" href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a></div>
+  <small>No mostramos cifras inventadas ni afirmamos tener datos que todavía no están conectados.</small>
 </section>
 
 <section id="contador-2027">
@@ -369,6 +437,8 @@ style="position:absolute; top:15px; left:15px; width:45px; z-index:999;">
     <li>✅ Buscador para encontrar contenido dentro del sitio.</li>
     <li>✅ Nuevas herramientas de juegos, tecnología y deportes.</li>
     <li>✅ Mejoras para celulares y accesibilidad.</li>
+    <li>✅ Resumen diario, deportes, favoritos locales y reloj de Córdoba.</li>
+    <li>✅ Selector de tema, botón volver arriba y canales para sugerencias.</li>
   </ul>
 </section>
 
@@ -761,9 +831,48 @@ atOptions = {
     document.body.classList.toggle('modo-lectura');
     reading.textContent = document.body.classList.contains('modo-lectura') ? 'Desactivar modo lectura' : 'Activar modo lectura';
   });
+
+  // Tema claro/oscuro con preferencia guardada localmente.
+  const themeButton = document.createElement('button');
+  themeButton.type = 'button'; themeButton.className = 'votar-btn'; themeButton.textContent = '🌙 Cambiar tema';
+  themeButton.style.margin = '8px auto'; themeButton.style.display = 'block';
+  const nav = document.querySelector('nav'); if (nav) nav.insertAdjacentElement('afterend', themeButton);
+  try { if (localStorage.getItem('t0d0_tema') === 'claro') document.body.classList.add('modo-claro'); } catch(e) {}
+  themeButton.addEventListener('click', function(){
+    document.body.classList.toggle('modo-claro');
+    try { localStorage.setItem('t0d0_tema', document.body.classList.contains('modo-claro') ? 'claro' : 'navidad'); } catch(e) {}
+    themeButton.textContent = document.body.classList.contains('modo-claro') ? '🎄 Volver al tema navideño' : '🌙 Cambiar tema';
+  });
+
+  // Reloj local de Argentina.
+  const clock = document.getElementById('reloj-local');
+  function updateClock(){ if(clock) clock.textContent = new Intl.DateTimeFormat('es-AR',{dateStyle:'medium',timeStyle:'medium',timeZone:'America/Argentina/Cordoba'}).format(new Date()); }
+  updateClock(); setInterval(updateClock,1000);
+
+  // Favoritos locales.
+  const favKey = 't0d0_favoritos_v1';
+  function getFavs(){ try{return JSON.parse(localStorage.getItem(favKey)||'[]')}catch(e){return []} }
+  function renderFavs(){
+    const list=document.getElementById('lista-favoritos'); if(!list)return;
+    const favs=getFavs(); list.innerHTML='';
+    if(!favs.length){list.innerHTML='<li>Todavía no guardaste enlaces.</li>';return;}
+    favs.forEach((f)=>{const li=document.createElement('li');const a=document.createElement('a');a.href=f.url;a.target='_blank';a.rel='noopener';a.textContent=f.title;a.style.color='#ffdf82';li.appendChild(a);list.appendChild(li);});
+  }
+  document.querySelectorAll('[data-favorito]').forEach(btn=>btn.addEventListener('click',function(){
+    const favs=getFavs(), item={title:this.dataset.titulo,url:this.dataset.favorito};
+    if(!favs.some(f=>f.url===item.url)){favs.push(item);try{localStorage.setItem(favKey,JSON.stringify(favs));}catch(e){}}
+    this.textContent='★ Guardado'; renderFavs();
+  }));
+  const clearFavs=document.getElementById('borrar-favoritos');
+  if(clearFavs)clearFavs.addEventListener('click',function(){try{localStorage.removeItem(favKey)}catch(e){};document.querySelectorAll('[data-favorito]').forEach(b=>b.textContent='☆ Guardar acceso');renderFavs();});
+  renderFavs();
+
+  // Botón volver arriba.
+  const topButton=document.createElement('button');topButton.id='volver-arriba';topButton.type='button';topButton.textContent='↑';topButton.setAttribute('aria-label','Volver arriba');document.body.appendChild(topButton);
+  window.addEventListener('scroll',()=>{topButton.style.display=window.scrollY>500?'block':'none';});
+  topButton.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 })();
 </script>
 
 </body>
 </html>
-
