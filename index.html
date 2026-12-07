@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="T0D0 N0T1C1AS: noticias, videojuegos, fútbol, clima, economía, descargas y novedades.">
+<meta name="description" content="T0D0 N0T1C1AS: noticias, videojuegos, deportes, tecnología, clima, economía, guías y herramientas.">
 <title>T0D0 N0T1C1AS</title>
 
 <!-- Infolinks -->
@@ -223,10 +223,29 @@ body.modo-claro h2,body.modo-claro h3 { color:#31543b; }
 #volver-arriba { position:fixed; right:16px; bottom:16px; z-index:1000; display:none; border:1px solid #e8c45b; border-radius:50%; width:46px; height:46px; background:#a71929; color:#fff; font-size:20px; cursor:pointer; }
 #reloj-local { color:#ffdf82; font-weight:bold; }
 
+
+/* Expansión PLUS: utilidades, lectura y nuevas categorías */
+.panel-utilidades{max-width:1100px;margin:18px auto;padding:16px;background:linear-gradient(135deg,#102b1b,#3b1218);border:1px solid #d6ad45;border-radius:12px}
+.panel-utilidades h2{margin-top:0}
+.utilidades-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.utilidad{background:#142219;border:1px solid #54745c;border-radius:9px;padding:13px}
+.utilidad p{line-height:1.5}
+.etiqueta-navidad{display:inline-block;padding:4px 8px;border-radius:20px;background:#7d1723;color:#ffe9a8;font-size:12px;font-weight:bold}
+.acciones-lectura{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.acciones-lectura button{border:1px solid #d6ad45;background:#173c27;color:#fff2c5;border-radius:7px;padding:9px 12px;cursor:pointer}
+#progreso-lectura{position:fixed;top:0;left:0;width:0;height:4px;background:#e8c45b;z-index:2000}
+#nota-personal{width:100%;min-height:110px;padding:12px;border-radius:8px;background:#101b14;color:white;border:1px solid #54745c;font:inherit}
+#fecha-hoy{color:#ffdf82;font-weight:bold}
+body.texto-grande{font-size:18px}
+body.texto-grande nav a,body.texto-grande .btn{font-size:1em}
+body.modo-lectura #nota-personal{background:#fff;color:#222}
+@media(max-width:600px){.panel-utilidades{margin:12px;padding:13px}.utilidades-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 
 <body>
+<div id="progreso-lectura" aria-hidden="true"></div>
 
 <!-- ESCUDO AFA -->
 <img src="escudo_afa.png" alt="Escudo AFA"
@@ -257,6 +276,10 @@ style="position:absolute; top:15px; left:15px; width:45px; z-index:999;">
   <a href="#favoritos">Favoritos</a>
   <a href="#tecnologia">Tecnología</a>
   <a href="#encuesta">Encuesta</a>
+  <a href="#guias">Guías</a>
+  <a href="#seguridad">Seguridad</a>
+  <a href="#educacion">Aprender</a>
+  <a href="#herramientas-plus">Herramientas</a>
   <a href="#contacto">Contacto</a>
 </nav>
 
@@ -266,6 +289,25 @@ style="position:absolute; top:15px; left:15px; width:45px; z-index:999;">
   <label for="busqueda"><strong>🔎 Buscar en T0D0 N0T1C1AS</strong></label>
   <input id="busqueda" type="search" placeholder="Buscá noticias, juegos, fútbol, tecnología..." autocomplete="off">
   <p class="resultado-busqueda" id="resultado-busqueda" aria-live="polite"></p>
+</div>
+
+<div class="panel-utilidades" id="herramientas-plus">
+  <span class="etiqueta-navidad">🎄 ESPECIAL DE FIESTAS</span>
+  <h2>🧰 Centro de herramientas</h2>
+  <p>Pequeñas funciones para usar T0D0 N0T1C1AS sin salir de la página.</p>
+  <div class="acciones-lectura">
+    <button type="button" id="fuente-mas">A+ Aumentar texto</button>
+    <button type="button" id="fuente-normal">A Restaurar texto</button>
+    <button type="button" id="imprimir-pagina">🖨️ Imprimir</button>
+    <button type="button" id="compartir-nativo">📤 Compartir página</button>
+  </div>
+  <p>📅 Hoy en Córdoba: <span id="fecha-hoy">Cargando…</span></p>
+  <div class="utilidades-grid">
+    <div class="utilidad"><h3>💱 Cotizaciones</h3><p>Consultá cotizaciones y conversiones en sitios especializados.</p><a href="https://www.bcra.gob.ar/" target="_blank" rel="noopener">BCRA</a> · <a href="https://www.dolarito.ar/" target="_blank" rel="noopener">Dolarito</a></div>
+    <div class="utilidad"><h3>🗺️ Mapas</h3><p>Buscá direcciones, lugares y cómo llegar.</p><a href="https://www.google.com/maps" target="_blank" rel="noopener">Abrir Google Maps</a></div>
+    <div class="utilidad"><h3>📚 Diccionario</h3><p>Consultá significados, ortografía y dudas del idioma.</p><a href="https://www.rae.es/" target="_blank" rel="noopener">Diccionario RAE</a></div>
+    <div class="utilidad"><h3>⏱️ Temporizador</h3><p>Usá un reloj online para organizar tus tareas.</p><a href="https://www.google.com/search?q=temporizador" target="_blank" rel="noopener">Abrir temporizador</a></div>
+  </div>
 </div>
 
 <section id="destacadas">
@@ -758,6 +800,74 @@ atOptions = {
 <p style="font-size:13px;color:#aaa;">Contador automático de visitas</p>
 </section>
 
+
+<section id="guias">
+  <h2>🧭 Guías y tutoriales</h2>
+  <p>Recursos para aprender, resolver dudas y aprovechar mejor tus dispositivos.</p>
+  <div class="extras-grid">
+    <article class="extra-card"><h3>🖥️ Mantenimiento de PC</h3><p>Consejos básicos para mantener Windows actualizado, ordenar archivos y liberar espacio sin borrar información importante.</p><a href="https://support.microsoft.com/es-es/windows" target="_blank" rel="noopener">Ayuda oficial de Windows</a></article>
+    <article class="extra-card"><h3>📱 Android</h3><p>Aprendé a administrar almacenamiento, permisos, copias de seguridad y actualizaciones.</p><a href="https://support.google.com/android/?hl=es" target="_blank" rel="noopener">Ayuda de Android</a></article>
+    <article class="extra-card"><h3>🎮 Juegos y rendimiento</h3><p>Revisá requisitos mínimos y recomendaciones oficiales antes de instalar un juego.</p><a href="https://www.systemrequirementslab.com/" target="_blank" rel="noopener">Consultar requisitos</a></article>
+    <article class="extra-card"><h3>🌐 Navegación web</h3><p>Atajos, privacidad, marcadores y herramientas útiles para navegar mejor.</p><a href="https://support.google.com/chrome/?hl=es" target="_blank" rel="noopener">Ayuda de Chrome</a></article>
+  </div>
+</section>
+
+<section id="seguridad">
+  <h2>🛡️ Tecnología segura</h2>
+  <p>Información para navegar, jugar y descargar con más cuidado.</p>
+  <div class="extras-grid">
+    <article class="extra-card"><h3>🔐 Contraseñas</h3><p>Usá contraseñas diferentes, largas y difíciles de adivinar. Activá la verificación en dos pasos cuando esté disponible.</p><a href="https://safety.google/intl/es/" target="_blank" rel="noopener">Centro de seguridad de Google</a></article>
+    <article class="extra-card"><h3>📥 Descargas confiables</h3><p>Preferí tiendas oficiales y páginas de los desarrolladores. Revisá permisos, reputación y archivos antes de abrirlos.</p><a href="https://www.virustotal.com/" target="_blank" rel="noopener">Analizar un archivo o enlace</a></article>
+    <article class="extra-card"><h3>🎣 Detectar estafas</h3><p>Desconfiá de premios inesperados, urgencias, enlaces extraños y pedidos de códigos de verificación.</p><a href="https://www.argentina.gob.ar/justicia/convosenlaweb" target="_blank" rel="noopener">Con Vos en la Web</a></article>
+    <article class="extra-card"><h3>🧒 Privacidad digital</h3><p>Compartí solo lo necesario y revisá quién puede ver tus publicaciones y datos personales.</p><a href="https://www.argentina.gob.ar/aaip" target="_blank" rel="noopener">Agencia de Acceso a la Información Pública</a></article>
+  </div>
+</section>
+
+<section id="educacion">
+  <h2>🎓 Aprender algo nuevo</h2>
+  <p>Plataformas gratuitas o con recursos abiertos para estudiar y practicar.</p>
+  <div class="extras-grid">
+    <article class="extra-card"><h3>💻 Programación</h3><p>Ejercicios interactivos para empezar con HTML, CSS y JavaScript.</p><a href="https://developer.mozilla.org/es/" target="_blank" rel="noopener">MDN Web Docs</a></article>
+    <article class="extra-card"><h3>🧮 Matemática</h3><p>Explicaciones y ejercicios para practicar matemática.</p><a href="https://es.khanacademy.org/math" target="_blank" rel="noopener">Khan Academy</a></article>
+    <article class="extra-card"><h3>🌍 Idiomas</h3><p>Recursos para estudiar vocabulario, gramática y pronunciación.</p><a href="https://www.duolingo.com/" target="_blank" rel="noopener">Duolingo</a></article>
+    <article class="extra-card"><h3>🔬 Ciencia</h3><p>Noticias, recursos y actividades para explorar ciencia y tecnología.</p><a href="https://www.educ.ar/" target="_blank" rel="noopener">Educ.ar</a></article>
+  </div>
+</section>
+
+<section id="agenda-comunidad">
+  <h2>📆 Agenda y fechas importantes</h2>
+  <p>Consultá calendarios oficiales para confirmar feriados, eventos y fechas antes de planificar.</p>
+  <div class="extras-grid">
+    <article class="extra-card"><h3>🇦🇷 Feriados nacionales</h3><p>Calendario oficial de feriados de Argentina.</p><a href="https://www.argentina.gob.ar/interior/feriados-nacionales" target="_blank" rel="noopener">Consultar feriados</a></article>
+    <article class="extra-card"><h3>🎮 Eventos gaming</h3><p>Seguimiento de eventos, anuncios y novedades del mundo gamer.</p><a href="https://www.gamescom.global/" target="_blank" rel="noopener">gamescom</a></article>
+    <article class="extra-card"><h3>🏎️ Calendario motor</h3><p>Fechas y novedades de las principales competencias.</p><a href="https://www.formula1.com/en/racing/2027.html" target="_blank" rel="noopener">Calendario F1</a></article>
+  </div>
+</section>
+
+<section id="recomendaciones">
+  <h2>✨ Recomendaciones de la comunidad</h2>
+  <p>Ideas de contenido que podés explorar. Las selecciones son orientativas y no representan rankings en vivo.</p>
+  <div class="extras-grid">
+    <article class="extra-card"><h3>🎮 Juegos gratuitos</h3><p>Descubrí títulos gratuitos en tiendas oficiales.</p><a href="https://store.steampowered.com/genre/Free%20to%20Play/" target="_blank" rel="noopener">Explorar Steam</a></article>
+    <article class="extra-card"><h3>📰 Lecturas para hoy</h3><p>Buscá noticias recientes y compará cómo las cubren distintos medios.</p><a href="https://news.google.com/?hl=es-419&gl=AR&ceid=AR%3Aes-419" target="_blank" rel="noopener">Abrir Google Noticias</a></article>
+    <article class="extra-card"><h3>🎧 Música y podcasts</h3><p>Encontrá podcasts y contenidos de audio en plataformas oficiales.</p><a href="https://www.youtube.com/" target="_blank" rel="noopener">Explorar YouTube</a></article>
+    <article class="extra-card"><h3>📷 Fotografía</h3><p>Aprendé composición y edición con recursos de fotografía.</p><a href="https://www.adobe.com/creativecloud/photography/discover.html" target="_blank" rel="noopener">Consejos de fotografía</a></article>
+  </div>
+</section>
+
+<section id="bloc-notas">
+  <h2>📝 Mi bloc de notas</h2>
+  <p>Escribí ideas o temas para leer después. El contenido queda guardado únicamente en este navegador.</p>
+  <textarea id="nota-personal" placeholder="Escribí una idea, una noticia para revisar o algo que quieras recordar…"></textarea>
+  <div class="acciones-lectura"><button type="button" id="guardar-nota">💾 Guardar nota</button><button type="button" id="borrar-nota">🗑️ Borrar nota</button></div>
+  <p id="estado-nota" aria-live="polite"></p>
+</section>
+
+<section id="acerca">
+  <h2>ℹ️ Acerca de T0D0 N0T1C1AS</h2>
+  <div class="box"><p><strong>T0D0 N0T1C1AS</strong> reúne accesos a noticias, videojuegos, deportes, clima, tecnología y recursos útiles. Los enlaces externos pertenecen a sus respectivos sitios y pueden cambiar sus contenidos o condiciones.</p><p>Las noticias, cotizaciones, pronósticos y resultados deben verificarse en sus fuentes originales. Los espacios publicitarios pueden ser administrados por proveedores externos.</p></div>
+</section>
+
 <footer>
 <p>🎄 ¡Felices Fiestas y un gran 2027! 🎆</p>
 <p>© 2026-2027 - T0D0 N0T1C1AS</p>
@@ -866,6 +976,58 @@ atOptions = {
   const clearFavs=document.getElementById('borrar-favoritos');
   if(clearFavs)clearFavs.addEventListener('click',function(){try{localStorage.removeItem(favKey)}catch(e){};document.querySelectorAll('[data-favorito]').forEach(b=>b.textContent='☆ Guardar acceso');renderFavs();});
   renderFavs();
+
+  // Fecha local y controles de lectura.
+  const dateToday = document.getElementById('fecha-hoy');
+  if (dateToday) dateToday.textContent = new Intl.DateTimeFormat('es-AR', {
+    dateStyle: 'full', timeZone: 'America/Argentina/Cordoba'
+  }).format(new Date());
+
+  const bigger = document.getElementById('fuente-mas');
+  const normal = document.getElementById('fuente-normal');
+  if (bigger) bigger.addEventListener('click', () => document.body.classList.add('texto-grande'));
+  if (normal) normal.addEventListener('click', () => document.body.classList.remove('texto-grande'));
+
+  const printButton = document.getElementById('imprimir-pagina');
+  if (printButton) printButton.addEventListener('click', () => window.print());
+
+  const shareButton = document.getElementById('compartir-nativo');
+  if (shareButton) shareButton.addEventListener('click', async () => {
+    const shareData = { title: 'T0D0 N0T1C1AS', text: 'Visitá T0D0 N0T1C1AS', url: 'https://franciscothiago202.github.io/todo-noticias/' };
+    if (navigator.share) {
+      try { await navigator.share(shareData); } catch (e) {}
+    } else {
+      try { await navigator.clipboard.writeText(shareData.url); shareButton.textContent = '¡Enlace copiado!'; }
+      catch (e) { window.prompt('Copiá el enlace:', shareData.url); }
+    }
+  });
+
+  // Bloc de notas local: no se envía a ningún servidor.
+  const note = document.getElementById('nota-personal');
+  const noteStatus = document.getElementById('estado-nota');
+  try { if (note) note.value = localStorage.getItem('t0d0_nota_local') || ''; } catch (e) {}
+  const saveNote = document.getElementById('guardar-nota');
+  if (saveNote) saveNote.addEventListener('click', () => {
+    try { localStorage.setItem('t0d0_nota_local', note ? note.value : ''); if (noteStatus) noteStatus.textContent = 'Nota guardada en este navegador.'; }
+    catch (e) { if (noteStatus) noteStatus.textContent = 'No se pudo guardar. Revisá la configuración del navegador.'; }
+  });
+  const deleteNote = document.getElementById('borrar-nota');
+  if (deleteNote) deleteNote.addEventListener('click', () => {
+    if (note) note.value = '';
+    try { localStorage.removeItem('t0d0_nota_local'); } catch (e) {}
+    if (noteStatus) noteStatus.textContent = 'Nota borrada de este navegador.';
+  });
+
+  // Indicador de progreso de lectura.
+  const progress = document.getElementById('progreso-lectura');
+  function updateProgress() {
+    if (!progress) return;
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = total > 0 ? (window.scrollY / total) * 100 : 0;
+    progress.style.width = Math.min(100, Math.max(0, percent)) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
 
   // Botón volver arriba.
   const topButton=document.createElement('button');topButton.id='volver-arriba';topButton.type='button';topButton.textContent='↑';topButton.setAttribute('aria-label','Volver arriba');document.body.appendChild(topButton);
