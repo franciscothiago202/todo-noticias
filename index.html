@@ -1,1 +1,769 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="T0D0 N0T1C1AS: noticias, videojuegos, fútbol, clima, economía, descargas y novedades.">
+<title>T0D0 N0T1C1AS</title>
+
+<!-- Infolinks -->
+<script type="text/javascript">
+  var infolinks_pid = 3448915;
+  var infolinks_wsid = 0;
+</script>
+<script type="text/javascript" src="//resources.infolinks.com/js/infolinks_main.js"></script>
+
+<style>
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(ellipse at top, #173322 0, #0f0f0f 58%);
+  color: #fff;
+}
+
+header {
+  background: linear-gradient(135deg, #071b12, #142b1b, #3b1010);
+  padding: 20px 15px;
+  text-align: center;
+  border-bottom: 3px solid #d6ad45;
+}
+
+header img {
+  max-width: 120px;
+  display: block;
+  margin: 0 auto;
+}
+
+header h1 {
+  margin: 10px 0 0;
+  color: #e8c45b;
+}
+
+header p { color: #e9e3cf; }
+
+.update {
+  font-size: 13px;
+  color: #c9c9c9;
+  margin-top: 5px;
+}
+
+.fiestas {
+  max-width: 760px;
+  margin: 18px auto 0;
+  padding: 15px;
+  border: 1px solid #d6ad45;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #173c27, #651b20);
+  color: #fff2c5;
+  box-shadow: 0 0 18px #d6ad4533;
+}
+
+.fiestas strong {
+  display: block;
+  color: #ffdf82;
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+
+section {
+  padding: 20px;
+  border-bottom: 1px solid #26352b;
+}
+
+h2 { color: #e8c45b; }
+h3 { color: #75d69a; }
+
+.btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #c92d38, #a71929);
+  color: #fff;
+  padding: 10px 15px;
+  margin: 6px 0;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+  border: 1px solid #e8c45b;
+  transition: transform .2s, filter .2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.15);
+}
+
+ul { list-style: none; padding: 0; }
+li { margin-bottom: 10px; }
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: #102419;
+  border-bottom: 1px solid #d6ad45;
+}
+
+nav a {
+  color: #f4e6b5;
+  text-decoration: none;
+  padding: 8px 10px;
+  border: 1px solid #54745c;
+  border-radius: 6px;
+}
+
+nav a:hover, nav a:focus {
+  background: #c92d38;
+  color: #fff;
+}
+
+.box {
+  background: #142219;
+  padding: 15px;
+  border: 1px solid #31543b;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.juegos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 18px;
+  margin-top: 15px;
+}
+
+.juego-item {
+  background: #142219;
+  border: 1px solid #54745c;
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+  transition: transform .2s ease;
+}
+
+.juego-item:hover { transform: scale(1.03); }
+
+.juego-item img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.juego-item h4 {
+  margin: 8px 0;
+  font-size: 15px;
+  color: #fff;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  background: #07150d;
+  font-size: 14px;
+  color: #c9c9c9;
+  border-top: 2px solid #d6ad45;
+}
+
+@media (max-width: 600px) {
+  section { padding: 16px; }
+  .btn { max-width: 100%; }
+  .juegos-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+  }
+}
+
+/* Mejoras y nuevas secciones */
+#buscador-global { max-width: 900px; margin: 18px auto; padding: 0 16px; }
+#buscador-global input { width: 100%; padding: 13px 15px; border-radius: 8px; border: 1px solid #d6ad45; background: #101b14; color: white; font-size: 16px; }
+.resultado-busqueda { color: #ffdf82; min-height: 20px; font-size: 14px; }
+.destacadas-grid, .extras-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 16px; margin-top: 16px; }
+.noticia-card, .extra-card { background: #142219; border: 1px solid #54745c; border-radius: 10px; overflow: hidden; padding: 14px; }
+.noticia-card img { width: 100%; height: 150px; object-fit: cover; border-radius: 7px; }
+.noticia-card h3, .extra-card h3 { margin: 10px 0 6px; }
+.noticia-card a, .extra-card a { color: #ffdf82; }
+.etiqueta { color: #75d69a; font-size: 12px; text-transform: uppercase; font-weight: bold; }
+#cuenta-regresiva { font-size: clamp(22px,4vw,38px); color: #ffdf82; font-weight: bold; text-align: center; padding: 12px; }
+.barra-herramientas { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+.barra-herramientas button, .votar-btn { cursor:pointer; border:1px solid #e8c45b; border-radius:6px; padding:10px 14px; background:#173c27; color:white; font-weight:bold; }
+.opcion-encuesta { display:block; margin:10px 0; padding:10px; background:#102419; border-radius:7px; }
+.opcion-encuesta input { margin-right:8px; }
+#mensaje-encuesta, #mensaje-suscripcion { color:#ffdf82; }
+body.modo-lectura { background:#f4f1e8; color:#202020; }
+body.modo-lectura header, body.modo-lectura footer { background:#e4dfd2; color:#202020; }
+body.modo-lectura section, body.modo-lectura .box, body.modo-lectura .noticia-card, body.modo-lectura .extra-card { background:#fff; color:#202020; }
+body.modo-lectura h2, body.modo-lectura h3 { color:#31543b; }
+.oculto-busqueda { display:none !important; }
+#suscripcion-form { display:flex; flex-wrap:wrap; gap:8px; }
+#suscripcion-form input { flex:1; min-width:190px; padding:11px; border-radius:6px; border:1px solid #54745c; }
+#suscripcion-form button { cursor:pointer; padding:11px 14px; border:1px solid #e8c45b; border-radius:6px; background:#a71929; color:white; font-weight:bold; }
+@media(max-width:600px) { .noticia-card img { height:130px; } }
+
+</style>
+</head>
+
+<body>
+
+<!-- ESCUDO AFA -->
+<img src="escudo_afa.png" alt="Escudo AFA"
+style="position:absolute; top:15px; left:15px; width:45px; z-index:999;">
+
+<header>
+  <img src="logo.png" alt="T0D0 N0T1C1AS">
+  <h1>T0D0 N0T1C1AS</h1>
+  <div class="update">Última actualización: 07-12-2026</div>
+  <p>Noticias, Juegos, Clima y Economía en un solo lugar</p>
+
+  <div class="fiestas">
+    <strong>🎄 ¡Felices Fiestas! 🎅</strong>
+    Navidad llegó a T0D0 N0T1C1AS. Descubrí noticias, videojuegos,
+    novedades y entretenimiento para despedir el año.
+    <p>🥂 ¡Preparándonos para recibir el 2027! 🎆</p>
+  </div>
+</header>
+
+<nav aria-label="Navegación principal">
+  <a href="#noticias">Noticias</a>
+  <a href="#juegos">Descargas</a>
+  <a href="#roblox">Roblox</a>
+  <a href="#steam">Steam</a>
+  <a href="#destacadas">Destacadas</a>
+  <a href="#tecnologia">Tecnología</a>
+  <a href="#encuesta">Encuesta</a>
+  <a href="#contacto">Contacto</a>
+</nav>
+
+
+<div id="buscador-global">
+  <label for="busqueda"><strong>🔎 Buscar en T0D0 N0T1C1AS</strong></label>
+  <input id="busqueda" type="search" placeholder="Buscá noticias, juegos, fútbol, tecnología..." autocomplete="off">
+  <p class="resultado-busqueda" id="resultado-busqueda" aria-live="polite"></p>
+</div>
+
+<section id="destacadas">
+  <h2>⭐ Noticias destacadas</h2>
+  <p>Accesos visuales a las principales fuentes. Los titulares se actualizan en los medios enlazados.</p>
+  <div class="destacadas-grid">
+    <article class="noticia-card">
+      <img src="https://images.unsplash.com/photo-1504711498947-4d7b6d7e7a1a?auto=format&fit=crop&w=900&q=75" alt="Actualidad y noticias" loading="lazy">
+      <span class="etiqueta">Actualidad</span>
+      <h3>Argentina y el mundo</h3>
+      <p>Informate sobre política, sociedad, acontecimientos y actualidad.</p>
+      <a href="https://news.google.com/search?q=Argentina&hl=es-419&gl=AR&ceid=AR%3Aes-419" target="_blank" rel="noopener">Ver últimas noticias</a>
+    </article>
+    <article class="noticia-card">
+      <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=75" alt="Videojuegos y esports" loading="lazy">
+      <span class="etiqueta">Gaming</span>
+      <h3>Videojuegos y esports</h3>
+      <p>Lanzamientos, actualizaciones, novedades y el mundo gamer.</p>
+      <a href="https://news.google.com/search?q=videojuegos&hl=es-419&gl=AR&ceid=AR%3Aes-419" target="_blank" rel="noopener">Ver noticias gaming</a>
+    </article>
+    <article class="noticia-card">
+      <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=75" alt="Fútbol" loading="lazy">
+      <span class="etiqueta">Deportes</span>
+      <h3>Fútbol argentino e internacional</h3>
+      <p>Resultados, torneos, equipos y novedades del deporte.</p>
+      <a href="https://news.google.com/search?q=futbol&hl=es-419&gl=AR&ceid=AR%3Aes-419" target="_blank" rel="noopener">Ver noticias de fútbol</a>
+    </article>
+    <article class="noticia-card">
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=75" alt="Tecnología" loading="lazy">
+      <span class="etiqueta">Tecnología</span>
+      <h3>Tecnología e inteligencia artificial</h3>
+      <p>Innovaciones, aplicaciones, celulares y herramientas digitales.</p>
+      <a href="https://news.google.com/search?q=tecnologia+inteligencia+artificial&hl=es-419&gl=AR&ceid=AR%3Aes-419" target="_blank" rel="noopener">Ver noticias tech</a>
+    </article>
+  </div>
+</section>
+
+<section id="contador-2027">
+  <h2>🎆 Cuenta regresiva para 2027</h2>
+  <p>¡Falta cada vez menos para recibir el Año Nuevo!</p>
+  <div id="cuenta-regresiva" aria-live="polite">Calculando...</div>
+</section>
+
+<section id="tecnologia">
+  <h2>💻 Tecnología y aplicaciones</h2>
+  <div class="extras-grid">
+    <div class="extra-card"><h3>📱 Celulares</h3><p>Reseñas, novedades y consejos sobre teléfonos.</p><a href="https://news.google.com/search?q=celulares&hl=es-419&gl=AR&ceid=AR%3Aes-419" target="_blank" rel="noopener">Explorar celulares</a></div>
+    <div class="extra-card"><h3>🤖 Inteligencia artificial</h3><p>Herramientas, novedades y usos de la IA.</p><a href="https://news.google.com/search?q=inteligencia+artificial&hl=es-419&gl=AR&ceid=AR%3Aes-419" target="_blank" rel="noopener">Explorar IA</a></div>
+    <div class="extra-card"><h3>🖥️ PC y hardware</h3><p>Componentes, programas y consejos para computadoras.</p><a href="https://news.google.com/search?q=PC+hardware&hl=es-419&gl=AR&ceid=AR%3Aes-419" target="_blank" rel="noopener">Explorar PC</a></div>
+  </div>
+</section>
+
+<section id="clima-argentina">
+  <h2>🇦🇷 Clima de Argentina</h2>
+  <p>Consultá el pronóstico actualizado por ciudad.</p>
+  <div class="barra-herramientas">
+    <a class="btn" href="https://www.google.com/search?q=clima+Cordoba+Argentina" target="_blank" rel="noopener">Córdoba</a>
+    <a class="btn" href="https://www.google.com/search?q=clima+Buenos+Aires+Argentina" target="_blank" rel="noopener">Buenos Aires</a>
+    <a class="btn" href="https://www.google.com/search?q=clima+Rosario+Argentina" target="_blank" rel="noopener">Rosario</a>
+    <a class="btn" href="https://www.google.com/search?q=clima+Mendoza+Argentina" target="_blank" rel="noopener">Mendoza</a>
+    <a class="btn" href="https://www.google.com/search?q=clima+Argentina" target="_blank" rel="noopener">Otras ciudades</a>
+  </div>
+</section>
+
+<section id="juegos-recomendados">
+  <h2>🕹️ Juegos recomendados</h2>
+  <p>Una selección para descubrir. Los requisitos pueden variar según la versión y el dispositivo.</p>
+  <div class="extras-grid">
+    <div class="extra-card"><h3>🌾 Stardew Valley</h3><p>Simulación, granja y aventura. Disponible para PC y móviles.</p><p><b>Ideal para:</b> partidas tranquilas.</p><a href="https://store.steampowered.com/app/413150/Stardew_Valley/" target="_blank" rel="noopener">Ficha oficial</a></div>
+    <div class="extra-card"><h3>🧱 Minecraft</h3><p>Construcción, exploración y supervivencia. Tiene distintas ediciones y requisitos.</p><p><b>Ideal para:</b> creatividad y aventura.</p><a href="https://www.minecraft.net/" target="_blank" rel="noopener">Sitio oficial</a></div>
+    <div class="extra-card"><h3>🚀 Terraria</h3><p>Aventura 2D con exploración, construcción y progresión.</p><p><b>Ideal para:</b> explorar y crear.</p><a href="https://store.steampowered.com/app/105600/Terraria/" target="_blank" rel="noopener">Ficha oficial</a></div>
+  </div>
+</section>
+
+<section id="comparador">
+  <h2>⚖️ Comparador rápido de juegos</h2>
+  <p>Elegí qué aspecto te interesa comparar antes de buscar un juego.</p>
+  <div class="extras-grid">
+    <div class="extra-card"><h3>¿Para PC de bajos recursos?</h3><p>Buscá juegos livianos y revisá siempre los requisitos oficiales.</p><a href="https://store.steampowered.com/search/?category1=998&tags=492" target="_blank" rel="noopener">Buscar juegos livianos</a></div>
+    <div class="extra-card"><h3>¿Para jugar con amigos?</h3><p>Filtrá por cooperativo y multijugador.</p><a href="https://store.steampowered.com/search/?category1=998&tags=3841" target="_blank" rel="noopener">Buscar cooperativos</a></div>
+    <div class="extra-card"><h3>¿Gratis?</h3><p>Encontrá juegos free-to-play en tiendas oficiales.</p><a href="https://store.steampowered.com/genre/Free%20to%20Play/" target="_blank" rel="noopener">Ver juegos gratis</a></div>
+  </div>
+</section>
+
+<section id="deportes-calendario">
+  <h2>📅 Agenda deportiva</h2>
+  <p>Consultá calendarios y próximos eventos en fuentes oficiales para evitar horarios desactualizados.</p>
+  <div class="barra-herramientas">
+    <a class="btn" href="https://www.afa.com.ar/" target="_blank" rel="noopener">AFA</a>
+    <a class="btn" href="https://www.formula1.com/en/racing/2027.html" target="_blank" rel="noopener">Calendario F1</a>
+    <a class="btn" href="https://www.espn.com.ar/" target="_blank" rel="noopener">Agenda ESPN</a>
+  </div>
+</section>
+
+<section id="encuesta">
+  <h2>🗳️ Encuesta de la comunidad</h2>
+  <p>¿Qué contenido querés ver más seguido en T0D0 N0T1C1AS?</p>
+  <form id="encuesta-form">
+    <label class="opcion-encuesta"><input type="radio" name="tema" value="Videojuegos" required> 🎮 Videojuegos</label>
+    <label class="opcion-encuesta"><input type="radio" name="tema" value="Fútbol"> ⚽ Fútbol</label>
+    <label class="opcion-encuesta"><input type="radio" name="tema" value="Tecnología"> 🤖 Tecnología</label>
+    <label class="opcion-encuesta"><input type="radio" name="tema" value="Noticias"> 📰 Noticias generales</label>
+    <button class="votar-btn" type="submit">Votar</button>
+  </form>
+  <p id="mensaje-encuesta" aria-live="polite">La votación se guarda solamente en este navegador; no representa un conteo global.</p>
+</section>
+
+<section id="mas-leido">
+  <h2>🔥 Para explorar</h2>
+  <div class="extras-grid">
+    <div class="extra-card"><h3>🎮 Lo más buscado: gaming</h3><p>Accedé a novedades y lanzamientos de videojuegos.</p><a href="https://news.google.com/search?q=lanzamientos+videojuegos&hl=es-419&gl=AR&ceid=AR%3Aes-419" target="_blank" rel="noopener">Explorar</a></div>
+    <div class="extra-card"><h3>⚽ Actualidad deportiva</h3><p>Seguí las noticias y resultados del deporte.</p><a href="https://www.espn.com.ar/" target="_blank" rel="noopener">Explorar</a></div>
+    <div class="extra-card"><h3>📈 Economía</h3><p>Consultá cotizaciones y datos en fuentes especializadas.</p><a href="https://www.coingecko.com/" target="_blank" rel="noopener">Explorar</a></div>
+  </div>
+  <p><small>Esta selección es editorial; no es un ranking estadístico de visitas.</small></p>
+</section>
+
+<section id="novedades">
+  <h2>🛠️ Novedades de la página</h2>
+  <ul>
+    <li>✅ Sección de noticias destacadas y categorías.</li>
+    <li>✅ Buscador para encontrar contenido dentro del sitio.</li>
+    <li>✅ Nuevas herramientas de juegos, tecnología y deportes.</li>
+    <li>✅ Mejoras para celulares y accesibilidad.</li>
+  </ul>
+</section>
+
+<section id="suscripcion">
+  <h2>📬 Recibir novedades</h2>
+  <p>Podés preparar un correo para pedir novedades. No se almacena tu dirección ni se envía automáticamente.</p>
+  <form id="suscripcion-form">
+    <input id="correo-suscripcion" type="email" placeholder="Tu correo electrónico" required>
+    <button type="submit">Preparar correo</button>
+  </form>
+  <p id="mensaje-suscripcion" aria-live="polite"></p>
+</section>
+
+<section id="compartir">
+  <h2>📲 Compartí T0D0 N0T1C1AS</h2>
+  <p>Ayudanos a que más personas descubran la página.</p>
+  <div class="barra-herramientas">
+    <a class="btn" href="https://api.whatsapp.com/send?text=Visit%C3%A1%20T0D0%20N0T1C1AS%3A%20https%3A%2F%2Ffranciscothiago202.github.io%2Ftodo-noticias%2F" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+    <button class="votar-btn" id="copiar-enlace" type="button">Copiar enlace</button>
+    <button class="votar-btn" id="modo-lectura" type="button">Activar modo lectura</button>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>❓ Preguntas frecuentes</h2>
+  <div class="box"><h3>¿Qué es T0D0 N0T1C1AS?</h3><p>Un portal con accesos a noticias, videojuegos, fútbol, clima, economía y entretenimiento.</p></div>
+  <div class="box"><h3>¿Las noticias se publican automáticamente acá?</h3><p>Los botones llevan a medios y buscadores externos; verificá allí la fecha y el contenido de cada noticia.</p></div>
+  <div class="box"><h3>¿Cómo puedo comunicarme?</h3><p>Usá los enlaces de Instagram, YouTube o correo de la sección Contacto.</p></div>
+  <div class="box"><h3>¿Las descargas son de este sitio?</h3><p>Algunos enlaces llevan a páginas externas. Comprobá siempre que el contenido sea legítimo y seguro antes de descargar o instalar.</p></div>
+</section>
+
+
+<!-- ANUNCIO SUPERIOR -->
+<script>
+  atOptions = {
+    'key' : 'de94e9f13e56aa02b4a0cf4b0bcfac22',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/de94e9f13e56aa02b4a0cf4b0bcfac22/invoke.js"></script>
+
+<section id="noticias">
+<h2>📰 Noticias Generales</h2>
+<p>Las noticias más importantes de Argentina y el mundo.</p>
+<a href="https://news.google.com" target="_blank" rel="noopener" class="btn">Ver noticias</a>
+</section>
+
+<section>
+<h2>🏁 Fórmula 1</h2>
+<b>Puestos, posiciones y más</b>
+<p>Lando Norris (McLaren) se coronó campeón del mundo de pilotos con 423 puntos, seguido por Max Verstappen y Oscar Piastri.</p>
+<p>McLaren también ganó el campeonato de constructores. Consultá las últimas novedades y las posiciones actualizadas en los sitios especializados.</p>
+<a href="https://www.formula1.com/" target="_blank" rel="noopener" class="btn">F1</a>
+<a href="https://www.espn.com.ar/deporte-motor/f1/posiciones" target="_blank" rel="noopener" class="btn">ESPN</a>
+</section>
+
+<!-- ESPACIO PUBLICITARIO -->
+<script async="async" data-cfasync="false" src="https://pl28409941.effectivegatecpm.com/5f782ebbee9cad6bbb6bcf466bac0803/invoke.js"></script>
+<div id="container-5f782ebbee9cad6bbb6bcf466bac0803"></div>
+
+<section>
+<h2>🎮 Videojuegos (Noticias)</h2>
+<ul>
+<li><a href="https://www.3djuegos.com" target="_blank" rel="noopener" class="btn">3DJuegos</a></li>
+<li><a href="https://vandal.elespanol.com" target="_blank" rel="noopener" class="btn">Vandal</a></li>
+<li><a href="https://www.ign.com/es" target="_blank" rel="noopener" class="btn">IGN España</a></li>
+</ul>
+</section>
+
+<script>
+atOptions = {
+  'key' : '90fec3c7e7e5b6f658319a30c3dac0b9',
+  'format' : 'iframe',
+  'height' : 50,
+  'width' : 320,
+  'params' : {}
+};
+</script>
+<script src="https://www.highperformanceformat.com/90fec3c7e7e5b6f658319a30c3dac0b9/invoke.js"></script>
+
+<section>
+<h2>⚽ Fútbol</h2>
+<ul>
+<li><a href="https://www.tycsports.com" target="_blank" rel="noopener" class="btn">TyC Sports</a></li>
+<li><a href="https://www.ole.com.ar" target="_blank" rel="noopener" class="btn">Olé</a></li>
+<li><a href="https://www.espn.com.ar/futbol" target="_blank" rel="noopener" class="btn">ESPN Fútbol</a></li>
+</ul>
+</section>
+
+<!-- ANUNCIO 3 -->
+<script src="https://www.highperformanceformat.com/90fec3c7e7e5b6f658319a30c3dac0b9/invoke.js"></script>
+
+<section>
+<h2>🌎 Clima Mundial</h2>
+<a href="https://www.weather.com" target="_blank" rel="noopener" class="btn">Ver clima mundial</a>
+</section>
+
+<section>
+<h2>💰 Economía y Criptomonedas</h2>
+<a href="https://www.coingecko.com" target="_blank" rel="noopener" class="btn">Ver precios cripto</a>
+</section>
+
+<script>
+  atOptions = {
+    'key' : '20dcdcffa35026bb6d19eaea4ade75fb',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/20dcdcffa35026bb6d19eaea4ade75fb/invoke.js"></script>
+
+<section id="juegos">
+<h2>📂 Juegos y Apps (Descargas)</h2>
+<p>Los botones de descarga pueden llevar a sitios externos. Revisá el archivo y su origen antes de instalarlo.</p>
+
+<h3>📱 Juegos y Apps para Celular</h3>
+<div class="juegos-grid">
+
+  <div class="juego-item">
+    <img src="img/minecraft.jpg" alt="Minecraft 1.21.131">
+    <h4>Minecraft 1.21.131</h4>
+    <a href="https://link-hub.net/2641451/LepqCRp8yZJa" class="btn">Descargar</a>
+  </div>
+
+  <div class="juego-item">
+    <img src="img/PVZfusion.png" alt="PVZ Fusión">
+    <h4>PVZ Fusión</h4>
+    <a href="https://link-hub.net/2641451/mxRYN9Jq2avR" class="btn">Descargar</a>
+  </div>
+
+  <div class="juego-item">
+    <img src="img/PVZ.png" alt="PVZ">
+    <h4>PVZ MOD</h4>
+    <a href="https://link-target.net/2641451/Tp3OSb7q9YYm" class="btn">Descargar</a>
+  </div>
+
+  <div class="juego-item">
+    <img src="img/fnaf1.webp" alt="FNAF 1">
+    <h4>FNAF 1</h4>
+    <a href="https://link-target.net/2641451/DZujxAB6ZHlv" class="btn">Descargar</a>
+  </div>
+
+  <div class="juego-item">
+    <img src="img/fnaf2.webp" alt="FNAF 2">
+    <h4>FNAF 2</h4>
+    <a href="https://link-target.net/2641451/CiclJZDOu1wU" class="btn">Descargar</a>
+  </div>
+
+  <div class="juego-item">
+    <img src="img/fnaf3.png" alt="FNAF 3">
+    <h4>FNAF 3</h4>
+    <a href="https://link-hub.net/2641451/ZdMooLVmMHSU" class="btn">Descargar</a>
+  </div>
+
+  <div class="juego-item">
+    <img src="img/fnaf4.png" alt="FNAF 4">
+    <h4>FNAF 4</h4>
+    <a href="https://link-target.net/2641451/19XkND5pV9TP" class="btn">Descargar</a>
+  </div>
+
+  <div class="juego-item">
+    <img src="img/fnafsl.png" alt="FNAF Sister Location">
+    <h4>FNAF Sister Location</h4>
+    <a href="https://direct-link.net/2641451/dz9ayfCEG2Sk" class="btn">Descargar</a>
+  </div>
+
+  <div class="juego-item">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/8/84/Spotify_icon.svg" alt="Spotify Premium">
+    <h4>Spotify Premium</h4>
+    <a href="https://link-center.net/2641451/6C397YwAFYRy" class="btn">Descargar</a>
+  </div>
+
+  <div class="juego-item">
+    <img src="img/Snaptube.png" alt="Snap Tube">
+    <h4>Snap Tube</h4>
+    <a href="https://link-hub.net/2641451/iKEXopoPnq8A" class="btn">Descargar</a>
+  </div>
+
+  <div class="juego-item">
+    <img src="img/vivacut.png" alt="Vivacut PRO">
+    <h4>VivaCut PRO</h4>
+    <a href="https://direct-link.net/2641451/ird9XBgeNbOW" class="btn">Descargar</a>
+  </div>
+
+  <div class="juego-item">
+    <img src="img/capcut.png" alt="CapCut PRO">
+    <h4>CapCut PRO</h4>
+    <a href="https://direct-link.net/2641451/76gh27U63dtC" class="btn">Descargar</a>
+  </div>
+
+  <div class="juego-item">
+    <img src="img/mangadogs.png" alt="Manga Dogs">
+    <h4>Manga Dogs PRO</h4>
+    <a href="https://link-hub.net/2641451/zVCWfa8etwpG" class="btn">Descargar</a>
+  </div>
+
+  <div class="juego-item">
+    <img src="img/Wattpad.png" alt="Wattpad Premium">
+    <h4>Wattpad Premium</h4>
+    <a href="https://link-center.net/2641451/Yd164Pq8xC4X" class="btn">Descargar</a>
+  </div>
+
+  <div class="juego-item">
+    <img src="img/StardewValley.png" alt="Stardew Valley 1.6.15">
+    <h4>Stardew Valley 1.6.15</h4>
+    <a href="https://link-target.net/2641451/2PdMmjI0uE4G" class="btn">Descargar</a>
+  </div>
+
+  <div class="juego-item">
+    <img src="img/StardewValley.png" alt="Stardew Valley 1.6.14.7">
+    <h4>Stardew Valley 1.6.14.7</h4>
+    <a href="https://link-hub.net/2641451/2nV1h4FyZezD" class="btn">Descargar</a>
+  </div>
+
+  <div class="juego-item">
+    <img src="img/GeometriDash.png" alt="Geometry Dash">
+    <h4>Geometry Dash 2.2</h4>
+    <a href="https://direct-link.net/2641451/WEqrFKYQBzEz" class="btn">Descargar</a>
+  </div>
+
+  <div class="juego-item">
+    <img src="img/chavez.png" alt="Chaves Nightmares">
+    <h4>Chaves Nightmares</h4>
+    <a href="https://link-hub.net/2641451/RBlpnwPAJC7W" class="btn">Descargar</a>
+  </div>
+
+  <div class="juego-item">
+    <img src="img/subway.png" alt="Subway Surf">
+    <h4>Subway Surf MOD</h4>
+    <a href="https://direct-link.net/2641451/xSki1aOeg8FC" class="btn">Descargar</a>
+  </div>
+
+  <div class="juego-item">
+    <img src="img/shadowfight2.png" alt="Shadow Fight 2">
+    <h4>Shadow Fight 2</h4>
+    <a href="https://direct-link.net/2641451/6yfLJXjDtTVw" class="btn">Descargar</a>
+  </div>
+
+  <div class="juego-item">
+    <img src="img/2dstrike.png" alt="2D Strike">
+    <h4>2D Strike</h4>
+    <a href="https://direct-link.net/2641451/s1xEh1ecFSDM" class="btn">Descargar</a>
+  </div>
+
+  <div class="juego-item">
+    <img src="img/Warriors of the universe.png" alt="Warrior of the Universe">
+    <h4>Warrior of the Universe MOD</h4>
+    <a href="https://link-hub.net/2641451/Wv5VVnyCjGBH" class="btn">Descargar</a>
+  </div>
+
+  <div class="juego-item">
+    <img src="img/CarParking.png" alt="Car Parking">
+    <h4>Car Parking Multiplayer MOD</h4>
+    <a href="https://direct-link.net/2641451/0yCdyUl3cyVf" class="btn">Descargar</a>
+  </div>
+
+  <div class="juego-item">
+    <img src="img/Win98.png" alt="Win 98 Simulator">
+    <h4>Win 98 Simulator</h4>
+    <a href="https://link-center.net/2641451/Ni68pARl1ehf" class="btn">Descargar</a>
+  </div>
+
+  <div class="juego-item">
+    <img src="img/FarmingSimulator.png" alt="Farming Simulator">
+    <h4>Farming Simulator 23 MOD</h4>
+    <a href="https://link-center.net/2641451/Tzn3Hi2VbjuX" class="btn">Descargar</a>
+  </div>
+
+</div>
+
+<div class="box">
+<h3>💻 Juegos y Programas para PC</h3>
+<p>Próximamente…</p>
+</div>
+</section>
+
+<section id="roblox">
+  <h2>🟥 Roblox – Juegos Populares</h2>
+  <p>Algunos de los juegos populares de Roblox para descubrir y jugar.</p>
+
+  <div class="box">
+    <ul>
+      <li>🥚 <a href="https://www.roblox.com/games/107778070777162/Steal-An-Egg" target="_blank" rel="noopener" class="btn">Jugar Steal An Egg</a></li>
+      <li>🏡 <a href="https://www.roblox.com/games/4924922222/Brookhaven-RP" target="_blank" rel="noopener" class="btn">Jugar Brookhaven RP</a></li>
+      <li>🐾 <a href="https://www.roblox.com/games/920587237/Adopt-Me" target="_blank" rel="noopener" class="btn">Jugar Adopt Me!</a></li>
+      <li>🔪 <a href="https://www.roblox.com/games/142823291/Murder-Mystery-2" target="_blank" rel="noopener" class="btn">Jugar Murder Mystery 2</a></li>
+      <li>🌲 <a href="https://www.roblox.com/games/79546208627805/99-Nights-in-the-Forest" target="_blank" rel="noopener" class="btn">Jugar 99 Nights in the Forest</a></li>
+      <li>🍍 <a href="https://www.roblox.com/games/2753915549/Blox-Fruits" target="_blank" rel="noopener" class="btn">Jugar Blox Fruits</a></li>
+      <li>🧠 <a href="https://www.roblox.com/games/109983668079237/Steal-a-Brainrot" target="_blank" rel="noopener" class="btn">Jugar Steal a Brainrot</a></li>
+      <li>🔫 <a href="https://www.roblox.com/games/17625359962/RIVALS" target="_blank" rel="noopener" class="btn">Jugar RIVALS</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="steam">
+<h2>💸 Ofertas de Steam</h2>
+<p>Las mejores ofertas semanales de Steam con grandes descuentos.</p>
+<a href="https://store.steampowered.com/specials" target="_blank" rel="noopener" class="btn">Ver ofertas de Steam</a>
+</section>
+
+<section id="contacto">
+<h2>📱 Contacto</h2>
+<p>📸 Instagram: <a href="https://instagram.com/franciscothiago202" target="_blank" rel="noopener" style="color:#75d69a;">@franciscothiago202</a></p>
+<p>▶️ YouTube: <a href="https://www.youtube.com/@franciscothiago202" class="btn" target="_blank" rel="noopener">Canal</a></p>
+<p>📧 Email: <a href="mailto:lopeztellofrancisco789@gmail.com" style="color:#e8c45b;">lopeztellofrancisco789@gmail.com</a></p>
+<p>💰 MercadoPago: <b>francisco.tlt</b></p>
+</section>
+
+<section style="text-align:center;">
+<h2>👀 Visitas</h2>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=t0d0n0t1c1as.github.io&title=Visitas" alt="Contador de visitas">
+<p style="font-size:13px;color:#aaa;">Contador automático de visitas</p>
+</section>
+
+<footer>
+<p>🎄 ¡Felices Fiestas y un gran 2027! 🎆</p>
+<p>© 2026-2027 - T0D0 N0T1C1AS</p>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=t0d0n0t1c1as.github.io" alt="Visitas">
+</footer>
+
+
+<script>
+(function () {
+  const input = document.getElementById('busqueda');
+  const result = document.getElementById('resultado-busqueda');
+  if (input) {
+    input.addEventListener('input', function () {
+      const term = this.value.trim().toLocaleLowerCase('es');
+      const sections = Array.from(document.querySelectorAll('body > section'));
+      let visible = 0;
+      sections.forEach(section => {
+        const match = !term || section.innerText.toLocaleLowerCase('es').includes(term);
+        section.classList.toggle('oculto-busqueda', !match);
+        if (match) visible++;
+      });
+      if (result) result.textContent = term ? (visible + ' sección(es) coinciden con tu búsqueda.') : '';
+    });
+  }
+
+  const countdown = document.getElementById('cuenta-regresiva');
+  function updateCountdown() {
+    if (!countdown) return;
+    const target = new Date('2027-01-01T00:00:00-03:00').getTime();
+    const now = Date.now();
+    const diff = target - now;
+    if (diff <= 0) { countdown.textContent = '¡Feliz 2027! 🎉'; return; }
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const minutes = Math.floor((diff % 3600000) / 60000);
+    const seconds = Math.floor((diff % 60000) / 1000);
+    countdown.textContent = days + ' días · ' + hours + ' h · ' + minutes + ' min · ' + seconds + ' s';
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  const poll = document.getElementById('encuesta-form');
+  if (poll) poll.addEventListener('submit', function (event) {
+    event.preventDefault();
+    const choice = new FormData(poll).get('tema');
+    if (!choice) return;
+    try { localStorage.setItem('t0d0_encuesta_2027', choice); } catch (e) {}
+    const msg = document.getElementById('mensaje-encuesta');
+    if (msg) msg.textContent = 'Tu preferencia quedó guardada en este navegador: ' + choice + '. ¡Gracias por participar!';
+  });
+
+  const subscribe = document.getElementById('suscripcion-form');
+  if (subscribe) subscribe.addEventListener('submit', function (event) {
+    event.preventDefault();
+    const email = document.getElementById('correo-suscripcion').value.trim();
+    const subject = encodeURIComponent('Quiero recibir novedades de T0D0 N0T1C1AS');
+    const body = encodeURIComponent('Hola, me gustaría recibir novedades de la página. Mi correo es: ' + email);
+    document.getElementById('mensaje-suscripcion').textContent = 'Se abrirá tu aplicación de correo para enviar el pedido.';
+    window.location.href = 'mailto:lopeztellofrancisco789@gmail.com?subject=' + subject + '&body=' + body;
+  });
+
+  const copy = document.getElementById('copiar-enlace');
+  if (copy) copy.addEventListener('click', async function () {
+    const url = 'https://franciscothiago202.github.io/todo-noticias/';
+    try { await navigator.clipboard.writeText(url); copy.textContent = '¡Enlace copiado!'; }
+    catch (e) { window.prompt('Copiá el enlace:', url); }
+  });
+
+  const reading = document.getElementById('modo-lectura');
+  if (reading) reading.addEventListener('click', function () {
+    document.body.classList.toggle('modo-lectura');
+    reading.textContent = document.body.classList.contains('modo-lectura') ? 'Desactivar modo lectura' : 'Activar modo lectura';
+  });
+})();
+</script>
+
+</body>
+</html>
+
